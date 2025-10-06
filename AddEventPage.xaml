@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.AddEventPage"
+             Title="Nuevo evento">
+    <VerticalStackLayout Padding="24" Spacing="16">
+        <Label Text="Fecha" />
+        <DatePicker x:Name="FechaPicker" />
+        <Label Text="Hora" />
+        <TimePicker x:Name="HoraPicker" />
+        <Label Text="Nota" />
+        <Editor x:Name="NotaEditor" Placeholder="Ej: Médico" AutoSize="TextChanges" />
+        <Button Text="Guardar" Clicked="OnGuardarClicked" />
+        <Button Text="Cancelar" Clicked="OnCancelarClicked" />
+    </VerticalStackLayout>
+</ContentPage>

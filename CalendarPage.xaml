@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.CalendarPage"
+             Title="Calendario">
+
+    <ContentPage.ToolbarItems>
+        <!-- Botón de la app bar para ver todos los próximos -->
+        <ToolbarItem Text="Eventos pendientes" Clicked="OnPendientesClicked" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Padding="16" Spacing="8">
+
+        <!-- Header de mes -->
+        <Grid ColumnDefinitions="Auto,*,Auto" Padding="0,0,0,8">
+            <Button Text="◀" Clicked="OnPrevClicked"/>
+            <Label Grid.Column="1" x:Name="MesLabel" HorizontalOptions="Center" FontAttributes="Bold"/>
+            <Button Grid.Column="2" Text="▶" Clicked="OnNextClicked"/>
+        </Grid>
+
+        <!-- Nombres de días -->
+        <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+            <Label Text="Lun" HorizontalTextAlignment="Center"/>
+            <Label Text="Mar" Grid.Column="1" HorizontalTextAlignment="Center"/>
+            <Label Text="Mié" Grid.Column="2" HorizontalTextAlignment="Center"/>
+            <Label Text="Jue" Grid.Column="3" HorizontalTextAlignment="Center"/>
+            <Label Text="Vie" Grid.Column="4" HorizontalTextAlignment="Center"/>
+            <Label Text="Sáb" Grid.Column="5" HorizontalTextAlignment="Center"/>
+            <Label Text="Dom" Grid.Column="6" HorizontalTextAlignment="Center"/>
+        </Grid>
+
+        <!-- Grilla 7x6 -->
+        <CollectionView x:Name="DiasView" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="7"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="6">
+                        <Frame HasShadow="False" CornerRadius="10" Padding="8">
+                            <Frame.Triggers>
+                                <!-- Si el día tiene al menos un evento: FONDO COLOR -->
+                                <DataTrigger TargetType="Frame" Binding="{Binding TieneEvento}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="#FFE8C7"/>
+                                </DataTrigger>
+                                <!-- Si es de otro mes: más clarito -->
+                                <DataTrigger TargetType="Frame" Binding="{Binding EsDelMesActual}" Value="False">
+                                    <Setter Property="Opacity" Value="0.45"/>
+                                </DataTrigger>
+                            </Frame.Triggers>
+
+                            <Grid>
+                                <Label Text="{Binding Texto}" HorizontalOptions="Start" VerticalOptions="Start"/>
+
+                                <!-- Puntito indicador (lo dejamos también) -->
+                                <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3"
+                                         VerticalOptions="End" HorizontalOptions="Center" Margin="0,0,0,4"
+                                         IsVisible="{Binding TieneEvento}"/>
+                            </Grid>
+                        </Frame>
+
+                        <!-- Tap en el día -->
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}" Tapped="OnDiaTapped"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

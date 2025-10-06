@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.EventosDelDiaPage"
+             Title="Eventos del día">
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label x:Name="FechaLabel"
+               FontAttributes="Bold"
+               FontSize="18"
+               HorizontalTextAlignment="Center"/>
+
+        <CollectionView x:Name="Lista" SelectionMode="None" HeightRequest="300">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="12" Spacing="6">
+                    <Label Text="No hay eventos para este día." HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto,*" Padding="6,2">
+                        <Label Text="{Binding FechaHora, StringFormat='[{0:HH\\:mm}]'}"
+                               FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="{Binding Nota}" LineBreakMode="TailTruncation"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Agregar otro" Clicked="OnAgregarOtroClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

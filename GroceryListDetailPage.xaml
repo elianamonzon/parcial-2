@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.GroceryListDetailPage"
+             Title="Detalle de lista">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label x:Name="TitleLabel"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="+ Agregar ítem" Clicked="OnAddItemClicked" />
+            <Button Text="Eliminar tachados" Clicked="OnDeleteCheckedClicked"/>
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="ItemsCollection"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                          Padding="6"
+                          ColumnSpacing="8">
+
+                        <!-- Check -->
+                        <CheckBox IsChecked="{Binding IsChecked}"
+                                  CheckedChanged="OnCheckChanged"/>
+
+                        <!-- Nombre (tachado si IsChecked) -->
+                        <Label Grid.Column="1" Text="{Binding Name}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsChecked}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                    <Setter Property="Opacity" Value="0.5"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <!-- Cantidad (más clarita si IsChecked) -->
+                        <Label Grid.Column="2" Text="{Binding Quantity}" FontAttributes="Italic">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsChecked}"
+                                             Value="True">
+                                    <Setter Property="Opacity" Value="0.5"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <!-- Botón Editar -->
+                        <Button Grid.Column="3"
+                                Text="Editar"
+                                Clicked="OnEditItemClicked"
+                                CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

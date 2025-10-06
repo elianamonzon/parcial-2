@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.HomePage"
+             Title="Menú Principal">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label Text="Bienvenido a tu aplicación"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold" />
+
+            <!-- Tarjeta: Lista del super -->
+            <Frame CornerRadius="16" BackgroundColor="#E0F7FA" Padding="20">
+                <VerticalStackLayout>
+                    <Label Text="🛒 Lista del súper" FontAttributes="Bold"/>
+                    <Button Text="Abrir" Clicked="OnOpenGroceryClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tarjeta: Calendario -->
+            <Frame CornerRadius="16" BackgroundColor="#FFF3E0" Padding="20">
+                <VerticalStackLayout>
+                    <Label Text="📅 Calendario" FontAttributes="Bold"/>
+                    <Button Text="Abrir" Clicked="OnOpenCalendarClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tarjeta: Contactos -->
+            <Frame CornerRadius="16" BackgroundColor="#E8F5E9" Padding="20">
+                <VerticalStackLayout>
+                    <Label Text="📞 Contactos de emergencia" FontAttributes="Bold"/>
+                    <Button Text="Abrir" Clicked="OnOpenContactsClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tarjeta: Notas -->
+            <Frame CornerRadius="16" BackgroundColor="#F3E5F5" Padding="20">
+                <VerticalStackLayout>
+                    <Label Text="📝 Notas rápidas" FontAttributes="Bold"/>
+                    <Button Text="Abrir" Clicked="OnOpenNotesClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
