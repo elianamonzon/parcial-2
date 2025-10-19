@@ -31,15 +31,15 @@
             <Frame CornerRadius="16" BackgroundColor="#E8F5E9" Padding="20">
                 <VerticalStackLayout>
                     <Label Text="📞 Contactos de emergencia" FontAttributes="Bold"/>
-                    <Button Text="Abrir" Clicked="OnOpenContactsClicked"/>
+                    <Button Text="Abrir" Clicked="OnEmergencyCallClicked"/>
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Tarjeta: Notas -->
-            <Frame CornerRadius="16" BackgroundColor="#F3E5F5" Padding="20">
+            <!-- Tarjeta: Alarmas -->
+            <Frame CornerRadius="16" BackgroundColor="#EEEEEE" Padding="20">
                 <VerticalStackLayout>
-                    <Label Text="📝 Notas rápidas" FontAttributes="Bold"/>
-                    <Button Text="Abrir" Clicked="OnOpenNotesClicked"/>
+                    <Label Text="⏰ Alarmas" FontAttributes="Bold" FontSize="18"/>
+                    <Button Text="Abrir" Clicked="OnOpenAlarmsClicked"/>
                 </VerticalStackLayout>
             </Frame>
 

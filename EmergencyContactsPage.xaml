@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.EmergencyContactsPage"
+             Title="Contactos de emergencia">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nuevo" Clicked="OnNewClicked" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label x:Name="HeaderLabel" FontAttributes="Bold"/>
+
+        <CollectionView x:Name="ListView" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="16" Spacing="6">
+                    <Label Text="No hay contactos cargados." HorizontalTextAlignment="Center"/>
+                    <Label Text="Usá 'Nuevo' para agregar (máx. 8)." HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" CornerRadius="12" HasShadow="False">
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" RowDefinitions="Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Phone}" Opacity="0.7"/>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1" Text="Llamar" Clicked="OnCallClicked" Padding="8" />
+                            <Button Grid.Column="2" Text="Editar" Clicked="OnEditClicked" Padding="8" />
+                            <Button Grid.Column="3" Text="Borrar" Clicked="OnDeleteClicked" Padding="8" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Text="Tip: el botón 'Llamar' abre el marcador con el número."
+               FontSize="12" Opacity="0.7"/>
+    </VerticalStackLayout>
+</ContentPage>

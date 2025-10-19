@@ -57,6 +57,15 @@
 
   <!-- Generadores XAML que ya tenías -->
   <ItemGroup>
+    <MauiXaml Update="AlarmsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </MauiXaml>
+    <MauiXaml Update="EmergencyContactEditPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </MauiXaml>
+    <MauiXaml Update="EmergencyContactPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </MauiXaml>
     <MauiXaml Update="EventosDelDiaPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>

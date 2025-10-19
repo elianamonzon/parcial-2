@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Parcial_2.AlarmsPage"
+             Title="Alarmas">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="Programá una alarma" FontAttributes="Bold"/>
+            <Entry x:Name="TitleEntry" Placeholder="Título de la alarma (ej: Turno en el medico)"/>
+            <DatePicker x:Name="DatePicker"/>
+            <TimePicker x:Name="TimePicker"/>
+            <Button Text="Programar alarma" Clicked="OnScheduleClicked"/>
+
+            <BoxView HeightRequest="1" Color="#DDDDDD"/>
+
+            <Label Text="Alarmas programadas" FontAttributes="Bold"/>
+            <CollectionView x:Name="AlarmsList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto" Padding="8">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                                <Label Text="{Binding WhenString}" FontSize="12"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Borrar" Command="{Binding CancelCommand}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
